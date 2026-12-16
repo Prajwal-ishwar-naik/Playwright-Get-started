@@ -1,0 +1,57 @@
+Step 1 - Create a new folder for playwright project mkdir playwright_demo cd playwright_demo
+Step 2 - Create a python virtual env for this project python -m venv venv source venv/bin/activate (Mac/Linux) venv\Scripts\activate (Windows)
+Step 3 - Install playwright, pip install playwright , playwright --version To upgrade: pip install playwright -U Can also install with pytest: pip install pytest-playwright
+Step 4 - Install browser binaries playwright install (This downloads Chromium, Firefox, WebKit for testing)
+
+
+pip install pytest-playwright ----
+
+This particular command tells us we can run or test our website automation or the website performence with multiple testcases 
+...we just have to manually add the testcases to test the website
+
+
+
+'''---headless :- if we use this in pytest terminal command, then the browser will not open and the test will run in the background.
+---headed :- if we use this in pytest terminal command, then the browser will open and the test will run in the foreground.
+---browser:- if we use this in pytest terminal command, then the browser will open and the test will run in the foreground.
+'''
+  
+pytest test_example.py
+pytest test_example.py --headless
+pytest test_example.py --headed
+pytest test_example.py --browser=chromium
+pytest test_example.py --browser=firefox
+pytest test_example.py --browser=webkit
+pytest test_example.py --browser=chromium --headless
+pytest test_example.py --browser=firefox --headless
+pytest test_example.py --browser=webkit --headless
+pytest test_example.py --browser=chromium --headed --slowmo=1000
+pytest test_example.py --browser=firefox --headed --slowmo=1000
+pytest test_example.py --browser=webkit --headed --slowmo=1000
+pytest test_example.py --browser=chromium --headed --slowmo=1000 --retries=2
+pytest test_example.py --browser=firefox --headed --slowmo=1000 --retries=2
+pytest test_example.py --browser=webkit --headed --slowmo=1000 --retries=2
+
+
+
+
+#Tracing and Screenshots
+pytest test_example.py --tracing=on   ---This will create a trace file in the trace directory. it contains multiple information about the testcase.which are snapshots of the testcase execution, DOM snapshots, network requests, console logs, etc.
+pytest test_example.py --screenshot=on  ---This will create a screenshot in the screenshots directory.
+pytest test_example.py --video=retain  ---This will create a video in the videos directory.
+
+we can do  trace for single testcase file also pytest Tests/test_with_codegen.py --tracing=on --screenshot=on --video=retain
+we can do trace all the testcases at once also pytest Tests --tracing=on --screenshot=on --video=retain
+
+
+
+tracing url -----   https://trace.playwright.dev/
+
+
+
+
+
+#sync and asycn function
+
+sync fucntion:which executes in sequence, one after another.
+async funciton:which executes in parallel, one after another.it will not wait for first line to be executed and goes to the next line 
