@@ -108,6 +108,7 @@ A hands-on learning repository where I practiced end-to-end web automation using
 | [Tests/sortable_webtable.py](Tests/sortable_webtable.py) | Clicks **Population (million)** to sort the second table, skips the header row, parses the numeric population values into a Python list, and prints them. |
 | [Tests/broken_images_checking.py](Tests/broken_images_checking.py) | On `/broken-images/`, loops over every `<img>` tag, resolves relative `src` paths with `urljoin()`, sends a background HTTP GET via `page.request.get()`, and checks for `404` broken images. |
 | [Tests/testing_slider.py](Tests/testing_slider.py) | On `/slider/`, moves `#slideMe` to `35`, `60`, `0`, and `100` using `.fill()` and verifies each value with `expect(slider).to_have_value(...)`. |
+| [Tests/File_download_test.py](Tests/File_download_test.py) | On `/file-download/`, captures a file download via `page.expect_download()`, saves `test.pdf` into `Downloads/`, and verifies the filename, `.pdf` extension, and file size (`205.74 KB`). |
 
 ### 6. AutomationTesting DatePicker — `https://www.automationtesting.co.uk/datepicker.html`
 | File | What It Does |
