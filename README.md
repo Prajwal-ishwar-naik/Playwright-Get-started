@@ -115,6 +115,11 @@ A hands-on learning repository where I practiced end-to-end web automation using
 | :--- | :--- |
 | [Tests/test_date_and_time.py](Tests/test_date_and_time.py) | Automates the Flatpickr date & time widget: sets the year (`2028`), picks day `20`, sets hour (`18`), minute (`30`), and `PM`, then verifies the formatted date-time string in `#basicDate`. |
 
+### 7. GoREST Public API — `https://gorest.co.in/public/v2/users`
+| File | What It Does |
+| :--- | :--- |
+| [Tests/api_testing.py](Tests/api_testing.py) | Uses Playwright's `playwright.request.new_context()` to send an authenticated `GET` request to the GoREST `/public/v2/users` endpoint, asserts HTTP `200`, and prints the JSON response. |
+
 ---
 
 ## Notes
