@@ -6,7 +6,7 @@ def test_get_users(playwright:Playwright):
     response=request.get(
         url,
         headers={
-            "Authorization": "Bearer gorest_29ADQx1r22rSw7zD3SvFktt4pkSkuanbmJKj8s3uAWv4Knxdx",
+            "Authorization": "Bearer **********",
             "Accept": "application/json"
         }
     )
