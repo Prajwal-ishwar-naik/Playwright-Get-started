@@ -9,8 +9,7 @@ pip install pytest-playwright ----
 This particular command tells us we can run or test our website automation or the website performence with multiple testcases 
 ...we just have to manually add the testcases to test the website
 
-
-
+the best locaters-- #, ., id,class,tag,attribute,text(),nth-child,nth-last-child,first-child,last-child
 '''---headless :- if we use this in pytest terminal command, then the browser will not open and the test will run in the background.
 ---headed :- if we use this in pytest terminal command, then the browser will open and the test will run in the foreground.
 ---browser:- if we use this in pytest terminal command, then the browser will open and the test will run in the foreground.

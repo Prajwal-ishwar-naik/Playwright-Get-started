@@ -1,3 +1,7 @@
+# What this file does: Practices reading and verifying data from a static HTML table on practice-automation.com/tables/.
+# test_webtable(): Locates the first <table>, checks it has 4 rows, loops through each row's cells with nth(),
+# finds the "Oranges" row, and verifies its Price column is "$3.99".
+
 from playwright.sync_api import Page,expect
 def test_webtable(page:Page):
     page.goto("https://practice-automation.com/tables/")

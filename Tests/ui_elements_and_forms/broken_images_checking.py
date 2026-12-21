@@ -1,3 +1,7 @@
+# What this file does: Checks every image on practice-automation.com/broken-images/ to find any broken (404) images.
+# Testing_borken_images(): Loops through all <img> tags, turns relative src paths into full URLs using urljoin(),
+# sends a background GET request with page.request.get(), collects any 404 URLs, and asserts broken_images is empty.
+
 from playwright.sync_api import Page,expect
 from urllib.parse import urljoin
 def Testing_borken_images(page:Page):

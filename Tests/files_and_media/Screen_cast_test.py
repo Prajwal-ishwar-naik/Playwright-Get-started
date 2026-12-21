@@ -1,3 +1,7 @@
+# What this file does: Practices recording a video screencast of a browser test on OrangeHRM Demo.
+# test_screencast(): Sets a 1920x1080 screen, starts page.screencast recording with action highlights & chapter title,
+# logs into OrangeHRM, waits for the Dashboard to appear, and saves the video as Tests/screencast.webm.
+
 from pathlib import Path
 from playwright.sync_api import Page,expect
 def test_screencast(page:Page):

@@ -1,3 +1,7 @@
+# What this file does: Practices handling all 3 JavaScript popup dialogs on the-internet.herokuapp.com/javascript_alerts.
+# Functions: test_js_alert() accepts a normal alert; test_js_confirmation_cancel() clicks Cancel (dismiss) on a confirm box;
+# test_js_prompting_text_accept() types custom text into a prompt box and accepts it—each verifying the #result message.
+
 from playwright.sync_api import Page, expect
 def test_js_alert(page:Page):
     page.goto("https://the-internet.herokuapp.com/javascript_alerts")

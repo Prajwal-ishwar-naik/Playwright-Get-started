@@ -1,3 +1,7 @@
+# What this file does: Automates an end-to-end shopping flow on SauceDemo (saucedemo.com).
+# test_has_title(): Logs in as standard_user, opens "Sauce Labs Backpack" and "Sauce Labs Bike Light",
+# waits for each product detail page (#back-to-products) to finish rendering, clicks Add to cart, and returns to Products.
+
 import re
 from playwright.sync_api import Page, expect
 def test_has_title(page: Page):

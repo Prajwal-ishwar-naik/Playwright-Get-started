@@ -1,3 +1,7 @@
+# What this file does: Introductory Playwright + pytest example tests on playwright.dev (plus CLI command notes at the bottom).
+# test_has_title(): Opens playwright.dev and checks the page title.
+# test_get_started_link(): Clicks the "Get started" link and verifies the "Installation" heading is visible.
+
 import re
 from playwright.sync_api import Page, expect
 

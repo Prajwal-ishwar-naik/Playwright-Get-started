@@ -1,3 +1,7 @@
+# What this file does: Practices browser history navigation and reload on OrangeHRM Demo while waiting on URL changes.
+# test_has_title(): Clicks "Forgot your password?", goes back (go_back), goes forward (go_forward), waits for the reset URL,
+# then reloads the page (reload) and verifies the URL stays on requestPasswordResetCode.
+
 # import re
 # from playwright.sync_api import Page, expect
 # def test_has_title(page: Page):

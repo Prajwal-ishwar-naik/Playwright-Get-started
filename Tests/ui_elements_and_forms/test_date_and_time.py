@@ -1,3 +1,7 @@
+# What this file does: Automates a Flatpickr date & time picker on automationtesting.co.uk/datepicker.html.
+# test_login(): Opens #basicDate, types year 2028, selects day 20, sets hour (18), minute (30), and PM,
+# then prints and asserts that the selected date-time string in #basicDate contains "2028", "20", and "18:30".
+
 from playwright.sync_api import Page, expect
 
 

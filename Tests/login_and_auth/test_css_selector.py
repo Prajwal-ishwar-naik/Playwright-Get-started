@@ -1,3 +1,7 @@
+# What this file does: Practices logging into OrangeHRM Demo using XPath (and commented CSS) selectors.
+# test_has_title(): Opens OrangeHRM login, fills Username and Password using XPath locators (//input[@placeholder=...]),
+# and clicks the Login submit button.
+
 import re
 from playwright.sync_api import Page, expect
 def test_has_title(page: Page):

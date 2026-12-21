@@ -1,3 +1,6 @@
+# What this file does: Practices logging into OrangeHRM Demo using CSS locators (plus a full Playwright locators & actions cheat sheet below).
+# test_has_title(): Opens OrangeHRM login, fills Username and Password, and clicks Login.
+
 import re
 from playwright.sync_api import Page, expect
 def test_has_title(page: Page):

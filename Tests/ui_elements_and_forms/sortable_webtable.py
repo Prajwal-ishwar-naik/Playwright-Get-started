@@ -1,3 +1,7 @@
+# What this file does: Practices sorting and reading numbers from a sortable web table on practice-automation.com/tables/.
+# test_webtable(): Locates the 2nd table (11 rows), clicks "Population (million)" to sort it, loops over data rows (skipping header),
+# cleans commas from each population value into floats, and prints the sorted Actual Population List.
+
 from playwright.sync_api import Page,expect
 def test_webtable(page:Page):
     page.goto("https://practice-automation.com/tables/")

@@ -1,3 +1,7 @@
+# What this file does: Standalone Playwright Codegen script (run with `python`, not `pytest`) recorded on playwright.dev.
+# run(): Launches Chromium, clicks through the Playwright docs links (Get started -> VS Code -> CI -> Debugging),
+# and closes the browser context.
+
 import re
 from playwright.sync_api import Playwright, sync_playwright, expect
 

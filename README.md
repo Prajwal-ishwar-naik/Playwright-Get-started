@@ -1,13 +1,13 @@
 # Playwright-Get-started
 
-A hands-on learning repository where I practiced end-to-end web automation using **Python**, **Playwright**, and **pytest-playwright**. Each script in `Tests/` focuses on a real browser automation concept—from basic logins and Codegen scripts to iframes, web tables, alerts, date pickers, and screencast recording.
+A hands-on learning repository where I practiced end-to-end web automation, API testing, fixtures, and multi-context sessions using **Python**, **Playwright**, and **pytest-playwright**.
 
 ---
 
 ## Tech Stack
 
 - **Language:** Python 3
-- **Browser Automation:** [Playwright for Python](https://playwright.dev/python/) (`1.65.3`)
+- **Browser Automation & API Testing:** [Playwright for Python](https://playwright.dev/python/) (`1.65.3`)
 - **Test Runner:** `pytest` (`9.2.0`) + `pytest-playwright` (`0.10.0`)
 
 ---
@@ -39,90 +39,96 @@ A hands-on learning repository where I practiced end-to-end web automation using
 
 - **Run all `test_*.py` files at once:**
   ```bash
-  pytest Tests/
+  ./venv/bin/pytest Tests/
   ```
 
 - **Run a single test file in headed mode (watch the browser):**
   ```bash
-  pytest Tests/test_login.py --headed
+  ./venv/bin/pytest Tests/login_and_auth/test_login.py --headed
   ```
 
 - **Show `print()` output and hide pytest warnings:**
   ```bash
-  pytest Tests/sortable_webtable.py -s -W ignore --headed
+  ./venv/bin/pytest Tests/ui_elements_and_forms/sortable_webtable.py -s -W ignore --headed
   ```
 
-- **Run a specific test function (useful when the file/function doesn't start with `test_`):**
+- **Run a specific test function (when filename/function doesn't start with `test_`):**
   ```bash
-  pytest Tests/TestAlertHandling.py::test_js_alert --headed
+  ./venv/bin/pytest Tests/ui_elements_and_forms/TestAlertHandling.py::test_js_alert --headed
   ```
 
 - **Run standalone `sync_playwright()` scripts (no `pytest`):**
   ```bash
-  python Tests/testing_codegen.py
-  python Tests/test_with_codegen.py
-  ```
-
-- **Record a Playwright Trace for debugging:**
-  ```bash
-  pytest Tests/test_login.py --tracing=on
-  playwright show-trace test-results/<folder>/trace.zip
+  ./venv/bin/python Tests/basics_and_codegen/testing_codegen.py
+  ./venv/bin/python Tests/basics_and_codegen/test_with_codegen.py
   ```
 
 ---
 
-## What We Built & Tested (Website by Website)
+## Folder Structure & What We Built
 
-### 1. Playwright Official Docs — `https://playwright.dev/`
+### 1. `Tests/basics_and_codegen/` — Playwright Docs (`https://playwright.dev/` & OrangeHRM Codegen)
 | File | What It Does |
 | :--- | :--- |
-| [Tests/test_example.py](Tests/test_example.py) | Verifies the page title contains `"Playwright"`, clicks the **Get started** link, and asserts the **Installation** heading is visible. |
-| [Tests/testing_codegen.py](Tests/testing_codegen.py) | A standalone `sync_playwright()` script recorded with `playwright codegen` that navigates through Playwright's docs links. |
+| [test_example.py](Tests/basics_and_codegen/test_example.py) | Verifies the page title on `playwright.dev`, clicks **Get started**, and asserts the **Installation** heading is visible. |
+| [testing_codegen.py](Tests/basics_and_codegen/testing_codegen.py) | Standalone `sync_playwright()` script recorded with `playwright codegen` navigating Playwright docs. |
+| [test_with_codegen.py](Tests/basics_and_codegen/test_with_codegen.py) | Full Codegen flow on OrangeHRM Demo with `slow_mo=1000` and smart `expect(...)` waits: login, open/close About modal, and logout. |
 
-### 2. OrangeHRM Demo — `https://opensource-demo.orangehrmlive.com/`
+### 2. `Tests/login_and_auth/` — OrangeHRM Demo, SauceDemo & Auth State Reuse
 | File | What It Does |
 | :--- | :--- |
-| [Tests/test_login.py](Tests/test_login.py) | Logs into OrangeHRM using CSS locators and includes a commented cheat sheet of Playwright locators and actions at the bottom. |
-| [Tests/test_css_selector.py](Tests/test_css_selector.py) | Logs into OrangeHRM using XPath locators (`//input[@placeholder=...]`). |
-| [Tests/test_browser_navigation.py](Tests/test_browser_navigation.py) | Tests browser history controls: clicks *Forgot your password?*, navigates back with `page.go_back()`, and goes forward again with `page.go_forward()`. |
-| [Tests/sync_async_api.py](Tests/sync_async_api.py) | Practices `go_back()`, `go_forward()`, and `page.reload()` while waiting on URL changes with `expect(page).to_have_url(...)`. |
-| [Tests/test_with_codegen.py](Tests/test_with_codegen.py) | Full Codegen flow with `slow_mo=1000` and smart `expect(...)` waits: logs in, opens the **About** modal, closes it, logs out, and verifies return to the login page. |
-| [Tests/Screen_cast_test.py](Tests/Screen_cast_test.py) | Sets a `1920x1080` viewport and records a `.webm` video of the login flow using `page.screencast.start()`, `show_actions()`, `show_chapter()`, and `stop()`. |
+| [test_login.py](Tests/login_and_auth/test_login.py) | Logs into OrangeHRM using CSS locators and includes a Playwright locators & actions cheat sheet. |
+| [test_css_selector.py](Tests/login_and_auth/test_css_selector.py) | Logs into OrangeHRM using XPath locators (`//input[@placeholder=...]`). |
+| [Test_login_save.py](Tests/login_and_auth/Test_login_save.py) | Logs into OrangeHRM once and saves cookies + `localStorage` into `state.json` via `storage_state()`. |
+| [Test_reuse_login_state.py](Tests/login_and_auth/Test_reuse_login_state.py) | Loads `state.json` into a new context (`storage_state="state.json"`) to open the Dashboard directly without logging in again. |
+| [Testing_webpage.py](Tests/login_and_auth/Testing_webpage.py) | End-to-end SauceDemo (`saucedemo.com`) shopping flow: login, open products, wait for `#back-to-products`, add to cart, and return. |
 
-### 3. SauceDemo — `https://www.saucedemo.com/`
+### 3. `Tests/navigation_and_windows/` — Navigation, Tabs & Iframes
 | File | What It Does |
 | :--- | :--- |
-| [Tests/Testing_webpage.py](Tests/Testing_webpage.py) | Logs in as `standard_user`, opens *Sauce Labs Backpack* and *Sauce Labs Bike Light*, waits for the React detail view (`#back-to-products`) to render, adds both to the cart, and returns to the Products list. |
+| [test_browser_navigation.py](Tests/navigation_and_windows/test_browser_navigation.py) | Tests `page.go_back()` and `page.go_forward()` on OrangeHRM Demo. |
+| [sync_async_api.py](Tests/navigation_and_windows/sync_async_api.py) | Practices `go_back()`, `go_forward()`, and `page.reload()` with `expect(page).to_have_url(...)` waits. |
+| [Automate_newtab.py](Tests/navigation_and_windows/Automate_newtab.py) | Opens a popup tab via `page.expect_popup()` on `practice-automation.com/window-operations/`, checks its URL, and switches back with `bring_to_front()`. |
+| [test_handling_iframe.py](Tests/navigation_and_windows/test_handling_iframe.py) | Targets `#iframe-1` on `practice-automation.com/iframes/` using `page.frame_locator()` and verifies text inside the frame. |
 
-### 4. The Internet (Herokuapp) — `https://the-internet.herokuapp.com/javascript_alerts`
+### 4. `Tests/ui_elements_and_forms/` — Alerts, Dropdowns, Sliders, Tables, DatePicker & Images
 | File | What It Does |
 | :--- | :--- |
-| [Tests/TestAlertHandling.py](Tests/TestAlertHandling.py) | Handles all three JavaScript dialog types using `page.once("dialog", ...)`: accepts a JS Alert, dismisses a JS Confirm (`Cancel`), and enters custom text into a JS Prompt, verifying `#result` after each. |
+| [TestAlertHandling.py](Tests/ui_elements_and_forms/TestAlertHandling.py) | Handles JS Alert, JS Confirm (Cancel), and JS Prompt with text on `the-internet.herokuapp.com/javascript_alerts`. |
+| [test_automating-dropdown.py](Tests/ui_elements_and_forms/test_automating-dropdown.py) | Validates `<option>` values/text in `#automation` and selects `"Yes"` with `select_option("yes")` on `practice-automation.com/form-fields/`. |
+| [testing_slider.py](Tests/ui_elements_and_forms/testing_slider.py) | Moves `#slideMe` range slider to `35`, `60`, `0`, and `100` and asserts each value on `practice-automation.com/slider/`. |
+| [test_date_and_time.py](Tests/ui_elements_and_forms/test_date_and_time.py) | Automates the Flatpickr date & time picker (year, day, hour, minute, AM/PM) on `automationtesting.co.uk/datepicker.html`. |
+| [test_webtable.py](Tests/ui_elements_and_forms/test_webtable.py) | Reads a static table on `practice-automation.com/tables/` using `.nth()` and asserts `"Oranges"` costs `"$3.99"`. |
+| [sortable_webtable.py](Tests/ui_elements_and_forms/sortable_webtable.py) | Sorts the second table by **Population (million)**, parses numeric values, and prints the sorted list. |
+| [broken_images_checking.py](Tests/ui_elements_and_forms/broken_images_checking.py) | Checks all `<img>` tags on `practice-automation.com/broken-images/` via `urljoin()` + `page.request.get()` for `404`s. |
 
-### 5. Practice Automation — `https://practice-automation.com/`
+### 5. `Tests/files_and_media/` — File Downloads & Screencast Recording
 | File | What It Does |
 | :--- | :--- |
-| [Tests/test_handling_iframe.py](Tests/test_handling_iframe.py) | Targets `#iframe-1` on `/iframes/` using `page.frame_locator()` and verifies the embedded frame contains `"Playwright"`. |
-| [Tests/test_automating-dropdown.py](Tests/test_automating-dropdown.py) | On `/form-fields/`, counts `<option>` elements in `#automation`, validates their values and visible text, selects `"Yes"` with `select_option("yes")`, and asserts the selected value. |
-| [Tests/test_webtable.py](Tests/test_webtable.py) | On `/tables/`, loops through static table rows using `.nth()`, finds `"Oranges"`, and asserts its price is `"$3.99"`. |
-| [Tests/sortable_webtable.py](Tests/sortable_webtable.py) | Clicks **Population (million)** to sort the second table, skips the header row, parses the numeric population values into a Python list, and prints them. |
-| [Tests/broken_images_checking.py](Tests/broken_images_checking.py) | On `/broken-images/`, loops over every `<img>` tag, resolves relative `src` paths with `urljoin()`, sends a background HTTP GET via `page.request.get()`, and checks for `404` broken images. |
-| [Tests/testing_slider.py](Tests/testing_slider.py) | On `/slider/`, moves `#slideMe` to `35`, `60`, `0`, and `100` using `.fill()` and verifies each value with `expect(slider).to_have_value(...)`. |
-| [Tests/File_download_test.py](Tests/File_download_test.py) | On `/file-download/`, captures a file download via `page.expect_download()`, saves `test.pdf` into `Downloads/`, and verifies the filename, `.pdf` extension, and file size (`205.74 KB`). |
+| [File_download_test.py](Tests/files_and_media/File_download_test.py) | Captures `test.pdf` via `page.expect_download()` on `practice-automation.com/file-download/` and verifies name, extension, and size (`205.74 KB`). |
+| [Screen_cast_test.py](Tests/files_and_media/Screen_cast_test.py) | Records a `1920x1080` `.webm` screencast of OrangeHRM login with `page.screencast.start()`, `show_actions()`, `show_chapter()`, and `stop()`. |
 
-### 6. AutomationTesting DatePicker — `https://www.automationtesting.co.uk/datepicker.html`
+### 6. `Tests/api_testing/` — GoREST Public API (`https://gorest.co.in/public/v2/users`)
 | File | What It Does |
 | :--- | :--- |
-| [Tests/test_date_and_time.py](Tests/test_date_and_time.py) | Automates the Flatpickr date & time widget: sets the year (`2028`), picks day `20`, sets hour (`18`), minute (`30`), and `PM`, then verifies the formatted date-time string in `#basicDate`. |
+| [api_testing_get.py](Tests/api_testing/api_testing_get.py) | Sends an authenticated `GET` request, asserts `200`, and checks the first user's `id` and `gender`. |
+| [api_testing_post.py](Tests/api_testing/api_testing_post.py) | Positive `POST` (`201 Created` with unique timestamped email) + negative `POST` (`422` duplicate email check). |
+| [apichain_testing.py](Tests/api_testing/apichain_testing.py) | API Chaining: fetches users list, extracts `users[1]["id"]`, and queries `GET /users/{user_id}` for full details. |
+| [testing_mock_api.py](Tests/api_testing/testing_mock_api.py) | Mocks `POST **/public/v2/users` using `page.route()` + `route.fulfill(status=201, ...)` without hitting the real server. |
 
-### 7. GoREST Public API — `https://gorest.co.in/public/v2/users`
+### 7. `Tests/Fixture/` & `Tests/BrowserContext/` — Custom Fixtures, Tooltips & Multi-Session Contexts
 | File | What It Does |
 | :--- | :--- |
-| [Tests/api_testing.py](Tests/api_testing.py) | Uses Playwright's `playwright.request.new_context()` to send an authenticated `GET` request to the GoREST `/public/v2/users` endpoint, asserts HTTP `200`, and prints the JSON response. |
+| [Tests/Fixture/conftest.py](Tests/Fixture/conftest.py) | Defines the custom `logged_in_page` fixture (login setup + `yield page` + cleanup) and "Why Fixtures Matter" notes. |
+| [Tests/Fixture/test_dashboard.py](Tests/Fixture/test_dashboard.py) | Verifies the OrangeHRM Dashboard using `logged_in_page` without repeating login steps. |
+| [Tests/Fixture/fixture_2/conftest.py](Tests/Fixture/fixture_2/conftest.py) | Composable 2nd fixture `admin_page(logged_in_page)` that navigates to the Admin / System Users page. |
+| [Tests/Fixture/fixture_2/test_admin.py](Tests/Fixture/fixture_2/test_admin.py) | Tests the Admin page using `admin_page`. |
+| [Tests/Tooltip/Test_tooltip.py](Tests/Tooltip/Test_tooltip.py) | Enters `.demo-frame` iframe on `jqueryui.com/tooltip/`, hovers `#age`, and verifies `.ui-tooltip` text. |
+| [Tests/BrowserContext/test)browser_context.py](Tests/BrowserContext/test)browser_context.py) | Runs two isolated `BrowserContext` sessions (`standard_user` vs `locked_out_user`) simultaneously on `saucedemo.com`. |
 
 ---
 
 ## Notes
 
-- Detailed setup notes are also kept in [details.txt](details.txt).
-- `venv/`, caches, and generated `.webm` recordings are excluded via `.gitignore`.
+- Setup notes are kept in [details.txt](details.txt).
+- `venv/`, caches, `Downloads/`, `state.json`, and generated `*.webm` files are excluded via `.gitignore`.

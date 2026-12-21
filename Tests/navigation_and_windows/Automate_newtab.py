@@ -1,3 +1,7 @@
+# What this file does: Practices handling a new browser tab (popup window) on practice-automation.com/window-operations/.
+# test_newtabl(): Clicks "New Tab", waits for the popup tab to load, checks its URL is "https://automatenow.io/",
+# then switches back to the original tab with bring_to_front() and confirms the "New Tab" button is still visible.
+
 from playwright.sync_api import Page,expect
 
 def test_newtabl(page:Page):

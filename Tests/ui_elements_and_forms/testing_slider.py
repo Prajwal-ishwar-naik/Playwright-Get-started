@@ -1,3 +1,6 @@
+# What this file does: Practices automating a range slider (<input type="range">) on practice-automation.com/slider/.
+# test_slide(): Locates #slideMe, sets it to 35, 60, 0, and 100 using .fill(), and verifies each value with to_have_value().
+
 from playwright.sync_api import Page,expect
 def test_slide(page:Page):
     page.goto("https://practice-automation.com/slider/")    

@@ -1,3 +1,7 @@
+# What this file does: Practices downloading a file and verifying its details on practice-automation.com/file-download/.
+# test_file_download(): Clicks Download, catches the file with page.expect_download(), saves it to Downloads/,
+# and checks the file name ("test.pdf"), extension (".pdf"), and exact file size (205.74 KB).
+
 from playwright.sync_api import Page,expect
 import os
 def test_file_download(page:Page):

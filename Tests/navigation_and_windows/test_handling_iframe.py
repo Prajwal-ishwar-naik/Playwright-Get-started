@@ -1,3 +1,6 @@
+# What this file does: Practices working inside an embedded <iframe> on practice-automation.com/iframes/.
+# test_iframes(): Locates #iframe-1 using page.frame_locator() and checks that the iframe body contains "Playwright".
+
 from playwright.sync_api import Page, expect
 def test_iframes(page: Page):
     page.goto("https://practice-automation.com/iframes/")

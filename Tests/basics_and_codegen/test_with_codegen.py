@@ -1,3 +1,7 @@
+# What this file does: Standalone Playwright Codegen script (run with `python`, not `pytest`) that automates OrangeHRM Demo.
+# run(): Launches Chromium with slow_mo=1000, logs into OrangeHRM, opens and closes the About modal,
+# logs out back to the login page, and closes the browser cleanly.
+
 import re
 from playwright.sync_api import Playwright, sync_playwright, expect
 
@@ -39,5 +43,6 @@ def run(playwright: Playwright) -> None:
 
 
 
-with sync_playwright() as playwright:
-    run(playwright)
+if __name__ == "__main__":
+    with sync_playwright() as playwright:
+        run(playwright)

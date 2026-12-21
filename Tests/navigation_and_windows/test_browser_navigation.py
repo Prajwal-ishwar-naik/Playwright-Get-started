@@ -1,3 +1,7 @@
+# What this file does: Practices basic browser Back and Forward navigation on OrangeHRM Demo.
+# test_has_title(): Opens the login page, clicks "Forgot your password?", goes back with page.go_back(),
+# and goes forward again with page.go_forward().
+
 import re
 from playwright.sync_api import Page, expect
 def test_has_title(page: Page):
